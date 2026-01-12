@@ -4,10 +4,10 @@ import Footer from "./components/Footer";
 import emailjs from "@emailjs/browser";
 import profileImg from "./assets/profile.jpeg";
 
-import screenshot1 from "./assets/screenshot1 prjt 2026-01-11 212845.png";
-import screenshot2 from "./assets/screenshot2 prjt.png";
-import screenshot3 from "./assets/screenshot4 prjt.jpg";
-import screenshot4 from "./assets/screenshot5 prjt.png";
+import screenshot1 from "./assets/screenshot1.png";
+import screenshot2 from "./assets/screenshot2.png";
+import screenshot3 from "./assets/screenshot3.png";
+import screenshot4 from "./assets/screenshot4.png";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
