@@ -3,11 +3,11 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import emailjs from "@emailjs/browser";
 import profileImg from "./assets/profile.jpeg";
+
 import screenshot1 from "./assets/screenshot1 prjt 2026-01-11 212845.png";
 import screenshot2 from "./assets/screenshot2 prjt.png";
 import screenshot3 from "./assets/screenshot4 prjt.jpg";
 import screenshot4 from "./assets/screenshot5 prjt.png";
-import screenshot5 from "./assets/screenshot6 prjt.jpg";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -15,21 +15,24 @@ import "aos/dist/aos.css";
 function App() {
   /* ================= THEME STATE ================= */
   const [theme, setTheme] = useState(
-  localStorage.getItem("theme") || "dark"
-);
+    localStorage.getItem("theme") || "dark"
+  );
 
-useEffect(() => {
-  if (theme === "light") {
-    document.body.classList.add("light");
-  } else {
-    document.body.classList.remove("light");
-  }
-  localStorage.setItem("theme", theme);
-}, [theme]);
+  useEffect(() => {
+    if (theme === "light") {
+      document.body.classList.add("light");
+    } else {
+      document.body.classList.remove("light");
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
-const toggleTheme = () => {
-  setTheme(prev => (prev === "dark" ? "light" : "dark"));
-};
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
+  /* ================= IMAGE MODAL ================= */
+  const [selectedImage, setSelectedImage] = useState(null);
 
   /* ================= AOS INIT ================= */
   useEffect(() => {
@@ -44,21 +47,23 @@ const toggleTheme = () => {
   const sendEmail = (e) => {
     e.preventDefault();
 
-    emailjs.sendForm(
-      "service_tmbuhl9",
-      "template_q5x9vpd",
-      e.target,
-      "8P94t1e8aGCeRfaqj"
-    ).then(
-      () => {
-        alert("Message sent successfully!");
-        e.target.reset();
-      },
-      (error) => {
-        alert("Failed to send message. Try again.");
-        console.log(error);
-      }
-    );
+    emailjs
+      .sendForm(
+        "service_tmbuhl9",
+        "template_q5x9vpd",
+        e.target,
+        "8P94t1e8aGCeRfaqj"
+      )
+      .then(
+        () => {
+          alert("Message sent successfully!");
+          e.target.reset();
+        },
+        (error) => {
+          alert("Failed to send message. Try again.");
+          console.log(error);
+        }
+      );
   };
 
   return (
@@ -76,7 +81,6 @@ const toggleTheme = () => {
       {/* ================= ABOUT ================= */}
       <section id="about" className="section about">
         <div className="about-card" data-aos="fade-up">
-
           <div className="about-image">
             <img src={profileImg} alt="Amritha Profile" />
           </div>
@@ -96,13 +100,14 @@ const toggleTheme = () => {
               📄 Download Resume
             </a>
           </div>
-
         </div>
       </section>
 
       {/* ================= SKILLS ================= */}
       <section id="skills" className="section skills">
-        <h2 className="section-title" data-aos="fade-up">Skills</h2>
+        <h2 className="section-title" data-aos="fade-up">
+          Skills
+        </h2>
 
         <div className="skills-container">
           <div className="skills-card" data-aos="fade-right">
@@ -128,126 +133,102 @@ const toggleTheme = () => {
           </div>
         </div>
       </section>
+
       {/* ================= PROJECTS ================= */}
-<section id="projects" className="section projects">
-  <h2 className="section-title" data-aos="fade-up">
-    My Projects
-  </h2>
+      <section id="projects" className="section projects">
+        <h2 className="section-title" data-aos="fade-up">
+          My Projects
+        </h2>
 
-  <div className="projects-container">
+        <div className="projects-container">
+          <div className="project-card" data-aos="fade-up">
+            <img
+              src="https://images.unsplash.com/photo-1552566626-52f8b828add9"
+              alt="E-Restaurant"
+            />
+            <div className="project-content">
+              <h3>E-Restaurant</h3>
+              <p>
+                Full-stack restaurant application built using Angular and Java.
+              </p>
+            </div>
+          </div>
 
-    {/* Project 1 */}
-    <div className="project-card" data-aos="fade-up">
-      <img
-        src="https://images.unsplash.com/photo-1552566626-52f8b828add9"
-        alt="E-Restaurant Project"
-      />
-      <div className="project-content">
-        <h3>E-Restaurant</h3>
-        <p>
-          Full-stack restaurant application that allows customers to
-          order food online and reserve tables.
-          Built using <strong>Angular</strong> for frontend and
-          <strong> Java</strong> for backend.
-        </p>
-      </div>
-    </div>
+          <div className="project-card" data-aos="fade-up">
+            <img
+              src="https://images.unsplash.com/photo-1524758631624-e2822e304c36"
+              alt="Deco Decor"
+            />
+            <div className="project-content">
+              <h3>Deco-Decor Shopping Website</h3>
+              <p>
+                E-commerce platform using HTML, CSS, JavaScript, Node.js, and
+                MySQL.
+              </p>
+            </div>
+          </div>
 
-    {/* Project 2 */}
-    <div className="project-card" data-aos="fade-up">
-      <img
-        src="https://images.unsplash.com/photo-1524758631624-e2822e304c36"
-        alt="Deco Decor Website"
-      />
-      <div className="project-content">
-        <h3>Deco-Decor Shopping Website</h3>
-        <p>
-          Responsive e-commerce platform developed using
-          HTML, CSS, JavaScript, Node.js, and MySQL.
-        </p>
-      </div>
-    </div>
+          <div className="project-card" data-aos="fade-up">
+            <img
+              src="https://images.unsplash.com/photo-1503376780353-7e6692767b70"
+              alt="Car Pooling"
+            />
+            <div className="project-content">
+              <h3>Car Pooling System</h3>
+              <p>
+                Web-based system using ASP.NET, C#, Bootstrap, and SQL Server.
+              </p>
+            </div>
+          </div>
+        </div>
 
-    {/* Project 3 */}
-    <div className="project-card" data-aos="fade-up">
-      <img
-        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70"
-        alt="Car Pooling System"
-      />
-      <div className="project-content">
-        <h3>Car Pooling System</h3>
-        <p>
-          Web-based car pooling application developed using
-          ASP.NET, C#, Bootstrap, and SQL Server.
-        </p>
-      </div>
-    </div>
+        {/* ================= PROJECT GALLERY ================= */}
+        <div className="project-gallery-section" data-aos="fade-up">
+          <h3 className="gallery-title">Project Gallery</h3>
 
-  </div>
-{/* ================= Project Gallery ================= */}
- <div className="project-gallery-section" data-aos="fade-up">
-  <h3 className="gallery-title">Project Gallery</h3>
+          <div className="gallery">
+            <img src={screenshot1} onClick={() => setSelectedImage(screenshot1)} />
+            <img src={screenshot2} onClick={() => setSelectedImage(screenshot2)} />
+            <img src={screenshot3} onClick={() => setSelectedImage(screenshot3)} />
+            <img src={screenshot4} onClick={() => setSelectedImage(screenshot4)} />
+          </div>
+        </div>
+      </section>
 
-  <div className="gallery">
-    <img src={screenshot1} alt="Gallery 1" />
-    <img src={screenshot2} alt="Gallery 2" />
-    <img src={screenshot3} alt="Gallery 3" />
-    <img src={screenshot4} alt="Gallery 4" />
-    <img src={screenshot5} alt="Gallery 5" />
-  </div>
-</div>
-</section>
-{/* ================= SERVICES ================= */}
-<section id="services" className="section services">
-  <div className="services-overlay">
+      {/* ================= SERVICES ================= */}
+      <section id="services" className="section services">
+        <div className="services-overlay">
+          <h2 className="section-title" data-aos="fade-up">
+            Services I Offer
+          </h2>
 
-    
+          <div className="services-container">
+            <div className="service-card" data-aos="fade-up">
+              <div className="service-icon">{'</>'}</div>
+              <h3>Web Development</h3>
+              <p>Modern responsive websites and applications.</p>
+            </div>
 
-    <h2 className="section-title" data-aos="fade-up">
-      Services I Offer
-    </h2>
+            <div className="service-card" data-aos="fade-up">
+              <div className="service-icon">🧪</div>
+              <h3>Software Testing</h3>
+              <p>Manual and automation testing.</p>
+            </div>
 
-    <div className="services-container">
+            <div className="service-card" data-aos="fade-up">
+              <div className="service-icon">⚙️</div>
+              <h3>Automation Solutions</h3>
+              <p>Workflow automation and scripting.</p>
+            </div>
 
-      <div className="service-card" data-aos="fade-up">
-        <div className="service-icon">{'</>'}</div>
-        <h3>Web Development</h3>
-        <p>
-          Designing and developing modern, responsive,
-          and user-friendly websites and applications.
-        </p>
-      </div>
-
-      <div className="service-card" data-aos="fade-up">
-        <div className="service-icon">🧪</div>
-        <h3>Software Testing</h3>
-        <p>
-          Manual and automation testing to ensure
-          quality, reliability, and performance.
-        </p>
-      </div>
-
-      <div className="service-card" data-aos="fade-up">
-        <div className="service-icon">⚙️</div>
-        <h3>Automation Solutions</h3>
-        <p>
-          Creating automation scripts to improve
-          efficiency and workflow optimization.
-        </p>
-      </div>
-
-      <div className="service-card" data-aos="fade-up">
-        <div className="service-icon">🛠️</div>
-        <h3>Technical Support</h3>
-        <p>
-          Providing troubleshooting, system support,
-          and IT assistance for applications and systems.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
+            <div className="service-card" data-aos="fade-up">
+              <div className="service-icon">🛠️</div>
+              <h3>Technical Support</h3>
+              <p>System troubleshooting and IT support.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ================= CONTACT ================= */}
       <section id="contact" className="section">
@@ -262,6 +243,19 @@ const toggleTheme = () => {
           <button type="submit">Send Message</button>
         </form>
       </section>
+
+      {/* ================= IMAGE MODAL ================= */}
+      {selectedImage && (
+        <div className="image-modal" onClick={() => setSelectedImage(null)}>
+          <span className="close-btn">&times;</span>
+          <img
+            src={selectedImage}
+            alt="Full View"
+            className="modal-image"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
 
       <Footer />
     </>
