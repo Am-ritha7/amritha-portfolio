@@ -65,18 +65,40 @@ function App() {
         }
       );
   };
+  useEffect(() => {
+  let timeout;
+
+  const handleScroll = () => {
+    const whatsapp = document.querySelector(".whatsapp-float");
+    if (!whatsapp) return;
+
+    whatsapp.classList.add("hide-whatsapp");
+
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+      whatsapp.classList.remove("hide-whatsapp");
+    }, 300);
+  };
+
+  window.addEventListener("scroll", handleScroll);
+  return () => window.removeEventListener("scroll", handleScroll);
+}, []);
 
   return (
     <>
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-      {/* ================= HERO ================= */}
       <section id="home" className="section hero">
-        <div className="hero-content" data-aos="fade-up">
-          <h1>Hi, I'm Amritha</h1>
-          <p>MCA Graduate | Tech Support | Aspiring Software Developer</p>
-        </div>
-      </section>
+  <div className="hero-content" data-aos="fade-up">
+    <h1>Hi, I’m Amritha</h1>
+    <p>MCA Graduate | Tech Support | Aspiring Software Developer</p>
+
+    {/* Know More Button */}
+    <a href="#about" className="hero-btn">
+      Know More About Me
+    </a>
+  </div>
+</section>
 
       {/* ================= ABOUT ================= */}
       <section id="about" className="section about">
@@ -96,9 +118,26 @@ function App() {
               <strong>Ethical Hacking and Cybersecurity</strong>.
             </p>
 
-            <a href="/Amritha_Resume.pdf" download className="resume-btn">
-              📄 Download Resume
-            </a>
+            <div className="resume-actions">
+  {/* VIEW RESUME */}
+  <a
+    href="/Amritha_Resume.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="resume-btn view"
+  >
+    View Resume
+  </a>
+
+  {/* DOWNLOAD RESUME */}
+  <a
+    href="/Amritha_Resume.pdf"
+    download
+    className="resume-btn download"
+  >
+    Download Resume
+  </a>
+</div>
           </div>
         </div>
       </section>
@@ -230,19 +269,64 @@ function App() {
         </div>
       </section>
 
-      {/* ================= CONTACT ================= */}
       <section id="contact" className="section">
-        <h2 style={{ textAlign: "center", marginBottom: "30px" }}>
-          Contact Me
-        </h2>
+  <h2 style={{ textAlign: "center", marginBottom: "30px" }}>
+    Contact Me
+  </h2>
 
-        <form onSubmit={sendEmail} className="contact-form">
-          <input name="user_name" placeholder="Your Name" required />
-          <input name="user_email" type="email" placeholder="Your Email" required />
-          <textarea name="message" rows="5" placeholder="Your Message" required />
-          <button type="submit">Send Message</button>
-        </form>
-      </section>
+  <div className="contact-wrapper">
+
+    {/* CONTACT INFO */}
+    <div className="contact-info">
+      <h3>Get in Touch</h3>
+
+      <p>
+    📧 Email:{" "}
+    <a href="mailto:connectamrithapadmanabhan@gmail.com" className="contact-link">
+      connectamrithapadmanabhan@gmail.com
+    </a>
+  </p>
+
+  <p>
+    📞 Phone:{" "}
+    <a href="tel:+918075308451" className="contact-link">
+      +91 80753 08451
+    </a>
+  </p>
+      <p>📍Thiruvananthapuram, Kerala, India</p>
+    </div>
+
+    {/* CONTACT FORM */}
+    <form onSubmit={sendEmail} className="contact-form">
+      <input
+        name="user_name"
+        placeholder="Your Name"
+        required
+      />
+
+      <input
+        name="user_email"
+        type="email"
+        placeholder="Your Email"
+        required
+      />
+
+      <textarea
+        name="message"
+        rows="5"
+        placeholder="Your Message"
+        required
+      />
+
+      <button type="submit">Send Message</button>
+    </form>
+
+  </div>
+   {/* BACK TO TOP BUTTON */}
+<a href="#home" className="back-to-top" aria-label="Back to top">
+  ↑
+</a>
+</section>
 
       {/* ================= IMAGE MODAL ================= */}
       {selectedImage && (
@@ -256,8 +340,25 @@ function App() {
           />
         </div>
       )}
+      
 
-      <Footer />
+      
+      {/* STICKY HIRE ME BUTTON */}
+    <a href="#contact" className="hire-me-btn">
+      Let's catch up
+    </a>
+    {/* WHATSAPP FLOATING BUTTON */}
+<a
+  href="https://wa.me/918075308451?text=Hi%20Amritha,%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20connect."
+  className="whatsapp-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat on WhatsApp"
+>
+  <i className="fab fa-whatsapp"></i>
+  <span className="whatsapp-tooltip">Chat with me</span>
+</a>
+ <Footer />
     </>
   );
 }
